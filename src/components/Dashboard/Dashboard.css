@@ -1,0 +1,289 @@
+/* Container for the entire dashboard */
+.admin-dashboard-container {
+  width: 96%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  background-color: #f8fafc;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dashboard header */
+.dashboard-header {
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+}
+
+.dashboard-header p {
+  font-size: 16px;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Stats grid layout */
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+/* Stat cards */
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  border: 1px solid #e2e8f0;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card.users-card::before {
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+}
+
+.stat-card.trades-card::before {
+  background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.stat-card.withdrawals-card::before {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+.stat-card.deposits-card::before {
+  background: linear-gradient(90deg, #0ea5e9, #0284c7);
+}
+
+/* Stat card icon */
+.stat-card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.stat-card.users-card .stat-card-icon {
+  background: rgba(79, 70, 229, 0.1);
+  color: #4f46e5;
+}
+
+.stat-card.trades-card .stat-card-icon {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.stat-card.withdrawals-card .stat-card-icon {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.stat-card.deposits-card .stat-card-icon {
+  background: rgba(14, 165, 233, 0.1);
+  color: #0ea5e9;
+}
+
+/* Stat card content */
+.stat-card-content {
+  flex-grow: 1;
+}
+
+.stat-card-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #64748b;
+  margin: 0 0 8px 0;
+}
+
+.stat-card-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 16px 0;
+}
+
+/* Stat card trend */
+.stat-card-trend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.stat-card-trend.positive {
+  color: #10b981;
+}
+
+.stat-card-trend.negative {
+  color: #ef4444;
+}
+
+/* Stat card chart */
+.stat-card-chart {
+  margin-top: 16px;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 60px;
+  margin-top: 10px;
+}
+
+.bar {
+  flex: 1;
+  background: linear-gradient(to top, #4f46e5, #c7d2fe);
+  border-radius: 2px 2px 0 0;
+  min-width: 4px;
+}
+
+.stat-card.trades-card .bar {
+  background: linear-gradient(to top, #10b981, #a7f3d0);
+}
+
+.stat-card.withdrawals-card .bar {
+  background: linear-gradient(to top, #ef4444, #fecaca);
+}
+
+.stat-card.deposits-card .bar {
+  background: linear-gradient(to top, #0ea5e9, #bae6fd);
+}
+
+/* Charts section */
+.dashboard-charts {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 1200px) {
+  .admin-dashboard-container {
+    width: 98%;
+    padding: 20px;
+  }
+  
+  .dashboard-header h1 {
+    font-size: 24px;
+  }
+  
+  .stat-card-value {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .admin-dashboard-container {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-dashboard-container {
+    width: 100%;
+    padding: 16px;
+    margin-top: 15px;
+  }
+  
+  .dashboard-header {
+    margin-bottom: 20px;
+  }
+  
+  .dashboard-header h1 {
+    font-size: 22px;
+  }
+  
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .stat-card {
+    padding: 20px;
+  }
+  
+  .stat-card-value {
+    font-size: 22px;
+  }
+  
+  .dashboard-charts {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-dashboard-container {
+    padding: 12px;
+  }
+  
+  .dashboard-header h1 {
+    font-size: 20px;
+  }
+  
+  .dashboard-header p {
+    font-size: 14px;
+  }
+  
+  .stat-card {
+    padding: 16px;
+  }
+  
+  .stat-card-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+  
+  .stat-card-title {
+    font-size: 14px;
+  }
+  
+  .stat-card-value {
+    font-size: 20px;
+  }
+  
+  .dashboard-charts {
+    padding: 16px;
+  }
+}
